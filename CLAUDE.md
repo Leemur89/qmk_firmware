@@ -19,7 +19,7 @@ When discussing this keymap, keys are referred to by these names instead of raw 
 **Querty keys** — the standard QWERTY letters and punctuation (`;` `,` `.` `/`), i.e. left columns 1-5 and right columns 0-4 of each row:
 - Row 0: `Q W E R T` / `Y U I O P`
 - Row 1 (home row; the mods on it are combos with `TLM`/`TRM`): `A S D F G` / `H J K L ;`
-- Row 2: `Z X C V B` / `` N M , . ` `` (on layer 0 the last key is a backtick; `/` lives on the layer 1 calculator, and `?` is the `.`+`` ` `` combo)
+- Row 2: `Z X C V B` / `` N M , . ` `` (on layer 0 the last key is a backtick; `/` lives on the layer 1 calculator, and `?` is `Shift`+`` ` `` via a key override, `KEY_OVERRIDE_ENABLE`)
 
 **Pinky keys** — the outer column of each half (left column 0, right column 5), 3 per side named by row, each with a 3-letter acronym (Pinky/Left-Right/Up-Middle-Down). **Only `PLU` physically exists**; the other five (`PLM`, `PLD`, `PRU`, `PRM`, `PRD`) were removed from the board. The keymap may still carry keycodes at those positions (e.g. `KC_LSFT`/`KC_RSFT` at `PLD`/`PRD`, `KC_QUOT`/`\` at `PRM`) — harmless dead entries, since no switch exists.
 | | Gauche (left) | Droite (right) |
@@ -93,7 +93,7 @@ make test:tap_dance
   - Layer 3: reached automatically when layers 1+2 are both active (tri-layer) — RGB matrix controls, and window-management arrow keys.
   - Layer 4: mouse keys layer, held via `PLU` (`LT(4, KC_TAB)`); tapping `TLM` (`QK_LLCK`) while on it locks/unlocks the layer; `TRM` is left click (`MS_BTN1`) and `TRO` is right click (`MS_BTN2`) while on this layer. `A`/`S`/`D`/`F` are plain `KC_LALT`/`KC_LCTL`/`KC_LGUI`/`KC_LSFT` on this layer (for shift+click etc., since no Shift pinky key remains and combos can't fire here).
 - `layer_state_set_user()` wires up the tri-layer behavior (`update_tri_layer_state(state, 1, 2, 3)`), making layer 3 accessible by holding both layer-1 and layer-2 triggers together. It also drives the per-layer RGB color (`rgb_matrix_update_layer_color()`): layer 0 = a custom persistent typing heatmap (`rgb_matrix_heatmap.c`: its heat buffer is fed from `housekeeping_task_user()` on both halves regardless of the displayed mode, so it survives layer/mod-shape color switches instead of being reset like QMK's built-in `TYPING_HEATMAP`), layers 1-4 = solid blue/orange/purple/green via `rgb_matrix_mode_noeeprom()`/`rgb_matrix_sethsv_noeeprom()`. This applies to **both halves** — it piggybacks on QMK's built-in `RGB_MATRIX_SPLIT` sync RPC (auto-enabled by `rgb_matrix.split_count` in `keyboard.json`), which was already syncing `rgb_matrix_config` to the slave, rather than syncing `layer_state` itself. Syncing `layer_state` directly (a new split transaction) was tried repeatedly in the past and broke matrix scanning on the right half every time — don't reintroduce that approach; see the history in `config.h`.
-- `rules.mk` enables `MOUSEKEY_ENABLE`, `RGB_MATRIX_ENABLE`, `COMBO_ENABLE` and `LAYER_LOCK_ENABLE` for this keymap specifically (no tap-dance anymore).
+- `rules.mk` enables `MOUSEKEY_ENABLE`, `RGB_MATRIX_ENABLE`, `COMBO_ENABLE`, `KEY_OVERRIDE_ENABLE` and `LAYER_LOCK_ENABLE` for this keymap specifically (no tap-dance anymore).
 
 Keyboard-level config (matrix pins, RGB matrix LED positions, split/handedness config, available `LAYOUT_*` macros) lives one level up in `keyboards/crkbd/rev4_1/standard/keyboard.json` and `keyboards/crkbd/rev4_1/info.json` — only touch these if changing the physical hardware config (not needed for keymap/layer/behavior changes).
 
