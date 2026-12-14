@@ -39,6 +39,7 @@ enum combos {
     COMBO_BOOT,
     COMBO_QUOTE,
     COMBO_ENTER_JK,
+    COMBO_TAB,
 };
 
 const uint16_t PROGMEM combo_alt_l[]     = {MO(1), KC_A, COMBO_END};
@@ -69,6 +70,7 @@ const uint16_t PROGMEM combo_quote[]     = {KC_COMM, KC_DOT, COMBO_END};
 // replacement for the TLM+B stretch; TLM+B is kept as a fallback. Declared
 // after the TRM+J+K mod combos so those win when TRM is held.
 const uint16_t PROGMEM combo_enter_jk[]  = {KC_J, KC_K, COMBO_END};
+const uint16_t PROGMEM combo_tab[]       = {KC_W, KC_E, COMBO_END};
 combo_t key_combos[] = {
     [COMBO_ALT_L]     = COMBO(combo_alt_l, KC_LALT),
     [COMBO_CTL_L]     = COMBO(combo_ctl_l, KC_LCTL),
@@ -89,6 +91,7 @@ combo_t key_combos[] = {
     [COMBO_BOOT]      = COMBO(combo_boot, QK_BOOT),
     [COMBO_QUOTE]     = COMBO(combo_quote, KC_QUOT),
     [COMBO_ENTER_JK]  = COMBO(combo_enter_jk, KC_ENT),
+    [COMBO_TAB]       = COMBO(combo_tab, KC_TAB),
 };
 
 // Shift + ` types `?` (the tilde lives on layer 1 X, and / moved to the layer 1
@@ -150,7 +153,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	),
 	[2] = LAYOUT(
 		KC_NO, MO(4), KC_NO, KC_NO, KC_F2, KC_NO,                           LCTL(LSFT(LALT(LGUI(KC_Y)))), KC_MPRV, KC_MNXT, KC_MPLY, LGUI(LSFT(KC_T)), KC_NO,
-		KC_NO, KC_TAB, KC_BSLS, LSFT(KC_BSLS), KC_LSFT, KC_NO,                         KC_LEFT, KC_DOWN, KC_UP, KC_RGHT, LGUI(KC_GRV), LSFT(KC_BSLS),
+		KC_NO, KC_NO, KC_BSLS, LSFT(KC_BSLS), KC_LSFT, KC_NO,                         KC_LEFT, KC_DOWN, KC_UP, KC_RGHT, LGUI(KC_GRV), LSFT(KC_BSLS),
 		KC_TRNS, KC_NO, LGUI(LSFT(KC_4)), KC_NO, KC_NO, KC_NO,                LGUI(KC_PPLS), LGUI(LSFT(KC_LBRC)), LGUI(LSFT(KC_RBRC)), LGUI(KC_PMNS), LGUI(KC_P0), KC_TRNS,
 		KC_NO, KC_TRNS, KC_NO,                                                KC_NO, KC_TRNS, KC_TRNS
 	),
