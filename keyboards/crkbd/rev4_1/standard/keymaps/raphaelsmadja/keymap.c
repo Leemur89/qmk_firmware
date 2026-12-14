@@ -70,7 +70,7 @@ const uint16_t PROGMEM combo_quote[]     = {KC_COMM, KC_DOT, COMBO_END};
 // replacement for the TLM+B stretch; TLM+B is kept as a fallback. Declared
 // after the TRM+J+K mod combos so those win when TRM is held.
 const uint16_t PROGMEM combo_enter_jk[]  = {KC_J, KC_K, COMBO_END};
-const uint16_t PROGMEM combo_tab[]       = {KC_W, KC_E, COMBO_END};
+const uint16_t PROGMEM combo_tab[]       = {KC_Q, KC_W, COMBO_END};
 combo_t key_combos[] = {
     [COMBO_ALT_L]     = COMBO(combo_alt_l, KC_LALT),
     [COMBO_CTL_L]     = COMBO(combo_ctl_l, KC_LCTL),

@@ -26,7 +26,7 @@ When discussing this keymap, keys are referred to by these names instead of raw 
 **Pinky keys** — the outer column of each half (left column 0, right column 5), 3 per side named by row, each with a 3-letter acronym (Pinky/Left-Right/Up-Middle-Down). **None physically exist anymore** (`PLU` was removed last; its Tab / mouse-layer functions moved to layer 2, see below). All six (`PLU`, `PLM`, `PLD`, `PRU`, `PRM`, `PRD`) were removed from the board. The keymap may still carry keycodes at those positions (e.g. `KC_LSFT`/`KC_RSFT` at `PLD`/`PRD`, `KC_QUOT`/`\` at `PRM`) — harmless dead entries, since no switch exists.
 | | Gauche (left) | Droite (right) |
 |---|---|---|
-| **Haut** (top) | `PLU` — **physically removed** (was `LT(4, KC_TAB)`; now `KC_NO`. Tab = `W`+`E` combo; mouse layer 4 access is still being decided, temporarily layer 2 `Q` `MO(4)`) | `PRU` — **physically removed** (Enter (`J`+`K`) and Escape are combos, the layer 4 lock moved to `TLM`) |
+| **Haut** (top) | `PLU` — **physically removed** (was `LT(4, KC_TAB)`; now `KC_NO`. Tab = `Q`+`W` combo; mouse layer 4 access is still being decided, temporarily layer 2 `Q` `MO(4)`) | `PRU` — **physically removed** (Enter (`J`+`K`) and Escape are combos, the layer 4 lock moved to `TLM`) |
 | **Milieu** (home row) | `PLM` — **physically removed** (Hyper moved to the `TLM`+`G` / `TRM`+`H` combos) | `PRM` — **physically removed** (`'` is the `,`+`.` combo, `\` and `|` live on layer 2 `S`/`D`) |
 | **Bas** (bottom) | `PLD` — **physically removed** (Shift is a combo with `TLM`/`TRM`) | `PRD` — **physically removed** |
 
